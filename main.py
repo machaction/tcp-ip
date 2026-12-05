@@ -3,9 +3,8 @@ import socket
 HOST = '0.0.0.0'
 PORT = 5000
 
-# TCP Socket তৈরি
+
 server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-# Port reuse অন করা (তাড়াতাড়ি রিস্টার্টের জন্য)
 server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
 
 try:
@@ -22,16 +21,16 @@ try:
             while True:
                 data = conn.recv(1024)
 
-                # Client ডিসকানেক্ট করলে বা খালি ডেটা পাঠালে
+
                 if not data:
                     print("[-] Client disconnected")
                     break
 
-                # রিসিভ করা ডেটা প্রিন্ট
-                print("[+] Received bytes:", data)
-                print("[+] Received text:", data.decode('utf-8', errors='replace'))
 
-                # Client-কে Acknowledgment (ACK) রিপ্লাই পাঠানো
+                print(" Received bytes:", data)
+                print("Received text:", data.decode('utf-8', errors='replace'))
+
+               
                 reply_msg = b"ACK: Data received successfully!\n"
                 conn.sendall(reply_msg)
 
